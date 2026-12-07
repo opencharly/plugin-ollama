@@ -37,7 +37,8 @@ func NewProvider() pb.ProviderServer { return &provider{} }
 // pass-through CLI tokens rather than a structured plugin_input, so the schema documents
 // the command contract and the endpoint resolution.
 func NewMeta() pb.PluginMetaServer {
-	return sdk.NewMeta([]sdk.ProvidedCapability{{Class: "command", Word: "ollama"}},
+	return sdk.NewMeta(
+		[]sdk.ProvidedCapability{{Class: "command", Word: "ollama"}},
 		schemaFS)
 }
 
